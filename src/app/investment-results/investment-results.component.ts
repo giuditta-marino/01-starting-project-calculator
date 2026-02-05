@@ -13,5 +13,5 @@ export class InvestmentResultsComponent {
     return this.investmentService.resultsData;
   } */
 
-    results = computed(() => this.investmentService.resultsData());
+    results = computed(() => this.investmentService.resultsData()); //computed signal sola lettura
 }
