@@ -28,8 +28,4 @@ export class UserInputComponent {
 
     this.investmentService.calculateInvestmentResults(this.data);
   }
-
-  transformStringToNumber(string: string): number {
-    return parseFloat(string);
-  } 
 }
