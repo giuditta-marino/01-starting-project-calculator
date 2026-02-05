@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { InvestmentService } from '../investment.service';
 
 @Component({
@@ -9,7 +9,9 @@ import { InvestmentService } from '../investment.service';
 export class InvestmentResultsComponent {
   constructor(private investmentService: InvestmentService) {}
 
-  get results() {
-    return this.investmentService.resultsData();
-  }
+  /* get results() {
+    return this.investmentService.resultsData;
+  } */
+
+    results = computed(() => this.investmentService.resultsData());
 }
