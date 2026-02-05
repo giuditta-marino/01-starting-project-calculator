@@ -10,6 +10,6 @@ export class InvestmentResultsComponent {
   constructor(private investmentService: InvestmentService) {}
 
   get results() {
-    return this.investmentService.resultsData;
+    return this.investmentService.resultsData();
   }
 }

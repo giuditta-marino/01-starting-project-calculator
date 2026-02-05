@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { InvestmentData } from '../investment-data.model';
 import { InvestmentService } from '../investment.service';
 
@@ -12,20 +12,20 @@ export class UserInputComponent {
   annualInvestment = '0';
   expectedReturn = '5';
   duration = '10';
-  data?: InvestmentData;
+  data = signal<InvestmentData | undefined>(undefined);
 
   constructor(private investmentService: InvestmentService) {}
 
   onCalculate() {
     console.log('on calculate');
     //+ in Angular converte in numero
-    this.data = {
+    this.data.set({
       initialInvestment: +this.initialInvestment,
       annualInvestment: +this.annualInvestment,
       expectedReturn: +this.expectedReturn,
       duration: +this.duration
-    };
+    });
 
-    this.investmentService.calculateInvestmentResults(this.data);
+    this.investmentService.calculateInvestmentResults(this.data()!);
   }
 }
